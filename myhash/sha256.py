@@ -1,11 +1,10 @@
-
 MASK = 0xFFFFFFFF
- 
+
 H0 = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
     0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
 ]
- 
+
 K = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
@@ -16,40 +15,40 @@ K = [
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ]
- 
- 
+
+
 def rotr(x, n):
     return ((x >> n) | (x << (32 - n))) & MASK
- 
- 
+
+
 def shr(x, n):
     return x >> n
- 
- 
+
+
 def ch(x, y, z):
     return (x & y) ^ (~x & MASK & z)
- 
- 
+
+
 def maj(x, y, z):
     return (x & y) ^ (x & z) ^ (y & z)
- 
- 
+
+
 def big_sigma0(x):
     return rotr(x, 2) ^ rotr(x, 13) ^ rotr(x, 22)
- 
- 
+
+
 def big_sigma1(x):
     return rotr(x, 6) ^ rotr(x, 11) ^ rotr(x, 25)
- 
- 
+
+
 def small_sigma0(x):
     return rotr(x, 7) ^ rotr(x, 18) ^ shr(x, 3)
- 
- 
+
+
 def small_sigma1(x):
     return rotr(x, 17) ^ rotr(x, 19) ^ shr(x, 10)
- 
- 
+
+
 def pad(message):
     bit_length = len(message) * 8
     message += b"\x80"
@@ -57,39 +56,36 @@ def pad(message):
         message += b"\x00"
     message += bit_length.to_bytes(8, "big")
     return message
- 
- 
+
+
 def process_block(block, H):
     W = [int.from_bytes(block[i * 4:i * 4 + 4], "big") for i in range(16)]
     for t in range(16, 64):
         W.append((small_sigma1(W[t - 2]) + W[t - 7] + small_sigma0(W[t - 15]) + W[t - 16]) & MASK)
- 
+
     a, b, c, d, e, f, g, h = H
- 
+
     for t in range(64):
         T1 = (h + big_sigma1(e) + ch(e, f, g) + K[t] + W[t]) & MASK
         T2 = (big_sigma0(a) + maj(a, b, c)) & MASK
         h, g, f, e, d, c, b, a = g, f, e, (d + T1) & MASK, c, b, a, (T1 + T2) & MASK
- 
+
     return [(x + y) & MASK for x, y in zip(H, [a, b, c, d, e, f, g, h])]
- 
- 
-def sha256(text):
-    data = pad(text.encode("utf-8"))
+
+
+def sha256(message):
+    if isinstance(message, bytes):
+        data_bytes = message
+    else:
+        data_bytes = message.encode("utf-8")
+    data = pad(data_bytes)
     H = H0[:]
     for i in range(0, len(data), 64):
         H = process_block(data[i:i + 64], H)
     return "".join(format(x, "08x") for x in H)
- 
- 
-if __name__ == "__main__":
-    tests = [
-        "",
-        "abc",
-        "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq",
-    ]
-    for t in tests:
-        print(repr(t), "->", sha256(t))
- 
-    text = input("Enter text: ")
-    print(sha256(text))
+
+
+def bit_difference(h1, h2):
+    xor = int(h1, 16) ^ int(h2, 16)
+    return bin(xor).count("1")
+
