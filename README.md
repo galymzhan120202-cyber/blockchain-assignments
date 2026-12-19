@@ -54,7 +54,7 @@ tests/test_sha256.py — two tests (empty string, "abc") and the test class line
 blockchain/merkle.py — verify_proof_synthetic was written by Claude; marked synthetic. merkle_root and merkle_proof were written by me. Synthetic code is about 25% of Task 2.
 README.md — this README was drafted with help from Claude and checked by me.
 
-All other files were written by me.
+Tasks 3–6 (block.py, chain.py, main.py, test_chain.py) were written by Claude; I studied and committed this code.
 
 Known limits
 No network: clients share one file on one computer.

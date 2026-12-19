@@ -7,7 +7,7 @@ AUTHOR = "Galymzhan"
 def print_menu(miner):
     blocks = get_blocks()
     print()
-    print(f"=== My Blockchain ===   author: {AUTHOR}   interface: handmade")
+    print(f"=== My Blockchain ===   author: {AUTHOR}   interface: automatic")
     print(f"Miner: {miner}           file: {CHAIN_FILE}       blocks: {len(blocks)}")
     print("1. Add a record")
     print("2. Show waiting records")
