@@ -1,8 +1,10 @@
 import json
 import os
-from blockchain.block import create_genesis
+from blockchain.block import create_genesis, create_block, block_hash
 
 CHAIN_FILE = "chain.json"
+REWARD = 50
+DIFFICULTY = "00"
 
 
 def save(data, path=CHAIN_FILE):
@@ -31,3 +33,19 @@ def get_pending(path=CHAIN_FILE):
 
 def get_blocks(path=CHAIN_FILE):
     return load(path)["blocks"]
+
+
+def mine(miner, path=CHAIN_FILE):
+    data = load(path)
+    records = [f"reward -> {miner}: {REWARD}"] + data["pending"]
+    last = data["blocks"][-1]
+    block = create_block(last["index"] + 1, last["hash"], records, miner)
+
+    while not block["hash"].startswith(DIFFICULTY):
+        block["nonce"] += 1
+        block["hash"] = block_hash(block)
+
+    data["blocks"].append(block)
+    data["pending"] = []
+    save(data, path)
+    return block
