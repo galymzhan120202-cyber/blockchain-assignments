@@ -15,7 +15,7 @@ def block_hash(block):
 
 def create_block(index, prev_hash, records, miner, nonce=0):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
+    records = list(records)
     block = {
         "index": index,
         "timestamp": timestamp,
