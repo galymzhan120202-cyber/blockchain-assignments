@@ -1,0 +1,46 @@
+Prompts
+
+Tool: Claude (chat on claude.ai), 18–19 December 2026. Below are my requests, in short form, and what I received.
+
+Start
+I uploaded the assignment PDF and asked what has to be done in the assignment. Received a summary of the tasks, rules and grading. (Note: section 1.5 says the document must not be given to a machine; I did this at the start before I knew the rule.)
+Asked how to create a public GitHub repository, clone it and make the branch assignment-1. Received Git commands.
+Asked why python was not found in the terminal. Received help to add Python to PATH.
+Asked how to create the project folders (myhash, blockchain, tests) and a .gitignore.
+
+Task 1 — SHA-256
+Asked to explain each part of SHA-256: constants H0 and K, rotr and helper functions, padding, the 64 rounds, the hex result. Received explanations and formulas only, no code.
+Asked to check my SHA-256 code. Claude tested it against the published values and said it works; it pointed out that the function must also accept bytes, that the avalanche effect is missing, and that input() should not be inside the library.
+Asked to explain how to accept bytes (isinstance) and how to count changed bits (int, XOR, count of 1s). Received the idea only; I wrote bit_difference and the bytes check myself.
+Asked whether to delete the demo block at the end of sha256.py. Answer: yes.
+Tests for the hash
+Claude wrote two tests in tests/test_sha256.py (empty string, "abc") and the test class lines. They are marked [AI] and were committed separately with Claude as the author. I wrote the tests for 56 characters, bytes and the avalanche effect.
+Claude reminded me to keep the [AI] marks when I had removed them, and to fix the import line.
+
+Task 2 — Merkle tree
+Asked to explain how the Merkle tree, the Merkle root and the Merkle proof work. Received the algorithm and an example with "a", "b", "c". I wrote merkle_root and merkle_proof.
+Claude wrote verify_proof_synthetic (8 lines, marked synthetic, committed separately with Claude as the author).
+Asked for help to split the Merkle commits correctly (my code and Claude's code in separate commits). Received Git and PowerShell commands.
+
+Task 3 — Blocks and the shared file
+Asked to explain the block structure, the header hash, the genesis block and the shared chain.json. Received a description of the functions to write; no code.
+Asked to check block.py. Claude said it was correct and explained that Python lists are passed by reference, so I added records = list(records) myself.
+Asked to check chain.py and tests/test_chain.py. Both were correct.
+
+Task 4 — Mining
+Asked to explain Proof of Work and how to write mine. Received steps only; I wrote the code and the search loop.
+Asked to check mine and how to put it together with the rest of chain.py.
+Asked to check my mining tests.
+
+Task 5 — Verify
+Asked which checks verify must do and in which order. Received the list of checks; I wrote the code.
+Asked to check verify and the verify tests.
+
+Task 6 — Console client
+Asked what the menu and its functions should contain. Received a description; I wrote main.py.
+Asked to check main.py.
+Demonstration and submission
+Asked how to run the demonstration with two clients and how to put two terminals side by side.
+Asked Claude to collect and rename my screenshots (taken from my own program).
+Claude drafted the README; I checked it.
+Asked Claude to remind me of my requests for this file (PROMPTS.md).
