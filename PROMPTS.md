@@ -59,3 +59,9 @@ Received explanations in words, with small number examples, of modular exponenti
 Asked to check each function after writing it. All gave correct results. For is_prime Claude Code advised using random instead of secrets.
 Asked to tidy rsa.py. Claude Code deleted an unused import and adjusted blank lines; it wrote no code lines.
 Asked for help with Git errors (wrong folder in the terminal), then asked Claude Code to make the commits. It ran the three Task 1 commits, so it is shown as their committer.
+
+Task 2 - Digital signature
+Received an explanation in words of sign and verify with a small number example. No code was received. I wrote both functions; Claude Code tested them, moved the file to the right folder and made the commit.
+
+Task 3 - Accounts and wallets
+Agreed to let Claude Code write a part of this task. It wrote blockchain/wallet_files_generated.py (reading and writing the wallet file, short address), 12 code lines marked artificial.

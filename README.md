@@ -62,3 +62,8 @@ No accounts, keys, signatures or balances; records are plain text.
 Two clients pressing "Mine" at the same moment are not handled.
 Difficulty is fixed: the block hash must start with 00.
 If someone changes an old record and mines that block and all later blocks again, Verify cannot notice it, because there is no network and no longest-chain rule.
+
+Assignment 2 (branch assignment-2, in progress)
+
+Warning: learning project only. The keys are small and the code has not been audited. Never use it for real data or real money.
+Assignment 2 modules that include automatically written code: blockchain/wallet_files_generated.py (whole module, written by Claude Code).
