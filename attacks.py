@@ -28,7 +28,3 @@ blocks_llm = va_load_chain("chain2.json")["blocks"]  # llm
 blocks_llm[-1]["validator"] = next(account_llm["address"] for account_llm in load_wallet_artificial("wallet.json").values() if account_llm["address"] != blocks_llm[-1]["validator"])  # llm
 blocks_llm[-1]["hash"] = block_hash_bot(blocks_llm[-1])  # llm
 print("4. Wrong validator:", check_chain(blocks_llm))  # llm
-"blocks"]  # llm
-blocks_llm[-1]["validator"] = next(account_llm["address"] for account_llm in load_wallet_artificial("wallet.json").values() if account_llm["address"] != blocks_llm[-1]["validator"])  # llm
-blocks_llm[-1]["hash"] = block_hash_bot(blocks_llm[-1])  # llm
-print("4. Wrong validator:", check_chain(blocks_llm))  # llm
