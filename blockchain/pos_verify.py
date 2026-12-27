@@ -15,6 +15,7 @@ def check_total_llm(blocks_llm, utxo_llm):  # llm
 
 def check_chain(blocks):
     utxo = {}
+    funded = set()
 
     for i, block in enumerate(blocks):
         if block["index"] != i:
@@ -38,6 +39,14 @@ def check_chain(blocks):
             if type(block["signature"]) is not int or not verify(block["hash"], block["signature"], (65537, int(block["validator"], 16))):  # llm
                 return f"Block {i}: invalid signature"
 
+        if i == 0:
+            funded.add(block["transactions"][0]["outputs"][0]["address"])
+        else:
+            rewards = [tx for tx in block["transactions"] if tx["type"] == "reward"]
+            expected = [{"address": block["validator"], "amount": 10, "locked": False}]
+            if len(rewards) != 1 or rewards[0]["outputs"] != expected:
+                return f"Block {i}: wrong reward"
+
         for tx in block["transactions"]:
             if tx["id"] != transaction_id(tx):
                 return f"Block {i}: transaction id mismatch: {tx['id']}"
@@ -46,6 +55,15 @@ def check_chain(blocks):
                 error = check_transaction(tx, utxo, [])
                 if error:
                     return f"Block {i}: {tx['id']}: {error}"
+
+            if tx["type"] == "faucet":
+                address = tx["outputs"][0]["address"]
+                expected = [{"address": address, "amount": 100, "locked": False}]
+                if tx["outputs"] != expected:
+                    return f"Block {i}: wrong faucet"
+                if address in funded:
+                    return f"Block {i}: second faucet"
+                funded.add(address)
 
             apply_transaction(tx, utxo)
 
