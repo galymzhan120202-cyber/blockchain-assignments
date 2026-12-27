@@ -57,3 +57,49 @@ def mod_inverse(e, phi):
     if t < 0:
         t = t + phi
     return t
+
+
+def random_prime(bits):
+    while True:
+        n = random.getrandbits(bits)
+        n = n | 1
+        n = n | (1 << (bits - 1)) | (1 << (bits - 2))
+        if is_prime(n):
+            return n
+
+
+def generate_keys():
+    e = 65537
+    while True:
+        p = random_prime(256)
+        q = random_prime(256)
+        if p == q:
+            continue
+        n = p * q
+        phi = (p - 1) * (q - 1)
+        if gcd(e, phi) == 1:
+            break
+    d = mod_inverse(e, phi)
+    return (e, n), (d, n)
+
+
+def encrypt(message, public_key):
+    e, n = public_key
+    data = message.encode("utf-8")
+    ciphertext = []
+    for i in range(0, len(data), 60):
+        block = b"\x01" + data[i:i + 60]
+        m = int.from_bytes(block, "big")
+        ciphertext.append(power_mod(m, e, n))
+    return ciphertext
+
+
+def decrypt(ciphertext, private_key):
+    d, n = private_key
+    data = b""
+    for c in ciphertext:
+        m = power_mod(c, d, n)
+        length = (m.bit_length() + 7) // 8
+        block = m.to_bytes(length, "big")
+        data += block[1:]
+    return data.decode("utf-8", errors="replace")
