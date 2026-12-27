@@ -2,14 +2,14 @@
 
 ## Statement of contribution (first page)
 
-(write here)
+Claude Code маған қалдырған бөліктердің бәрін өзім жаздым: `artificial`, `generated`, `bot`, `llm`, `assistant`, `[AI]` белгілері жоқ код жолдарын және барлық түсіндірмелерді. Белгісі бар жолдарды, тесттерді және README мен PROMPTS.md-дегі Assignment 2 бөлімдерін Claude Code жазды. Ол сондай-ақ алгоритмдерді түсіндірді, кодымды тексерді, қателерін түзетті, commit-терді жасады, түсіндірмелерімді ағылшыншаға аударды және есепті жинады.
 
 ## Git repository
 
 Repository: https://github.com/galymzhan120202-cyber/blockchain-assignments
 Branch: assignment-2
 Last commit of Assignment 1: 4cb87d9fa6171b92b25ca483f43991e58733e7cd
-Last commit of Assignment 2: (add at the very end)
+Last commit of Assignment 2: given in the PDF report
 
 ## Contribution by task
 
@@ -26,9 +26,9 @@ Last commit of Assignment 2: (add at the very end)
 
 ## Task 1. Asymmetric encryption
 
-Code snippet (file, lines):
+Code snippet (file, lines): asymmetric/rsa.py, 32-39
 
-Written by:
+Written by: me
 
 Use of tools: Claude Code: no code; Claude Code explained the algorithms in words, tested the functions, deleted an unused import and adjusted blank lines; 0 code lines. Requests are in PROMPTS.md.
 
@@ -49,9 +49,9 @@ Miller–Rabin бөлгіш іздемейді. Ол кездейсоқ санд
 
 ## Task 2. Digital signature
 
-Code snippet (file, lines):
+Code snippet (file, lines): signature/signature.py, 5-8
 
-Written by:
+Written by: me
 
 Use of tools: Claude Code: no code; Claude Code explained the idea in words, tested the functions and moved the file; 0 code lines. Requests are in PROMPTS.md.
 
@@ -65,9 +65,9 @@ Explanation (3-6 sentences):
 
 ## Task 3. Accounts and wallets
 
-Code snippet (file, lines):
+Code snippet (file, lines): blockchain/wallet.py, 6-16
 
-Written by:
+Written by: both; Claude Code wrote only the marked lines
 
 Use of tools: Claude Code: wallet file reading and writing, and connecting it; 13 of 33 code lines (39%), marked `artificial`. Requests are in PROMPTS.md.
 
@@ -79,9 +79,9 @@ Explanation (3-6 sentences):
 
 ## Task 4. Transactions and UTXO
 
-Code snippet (file, lines):
+Code snippet (file, lines): blockchain/transaction.py, 44-62
 
-Written by:
+Written by: both; Claude Code wrote only the marked lines
 
 Use of tools: Claude Code: imports, lock rules, fix for two waiting unstakes; 11 of 148 code lines (7%), marked `generated`. Requests are in PROMPTS.md.
 
@@ -93,9 +93,9 @@ Explanation (3-6 sentences):
 
 ## Task 5. Proof of Stake
 
-Code snippet (file, lines):
+Code snippet (file, lines): blockchain/pos_block.py, 8-23
 
-Written by:
+Written by: both; Claude Code wrote only the marked lines
 
 Use of tools: Claude Code: block hash, block signature, genesis transaction, imports, argument order fix, most of the experiment; 43 of 110 code lines (39%), marked `bot`. Requests are in PROMPTS.md.
 
@@ -107,9 +107,9 @@ Explanation (3-6 sentences):
 
 ## Task 6. Full verification
 
-Code snippet (file, lines):
+Code snippet (file, lines): blockchain/pos_verify.py, 20-37
 
-Written by:
+Written by: both; Claude Code wrote only the marked lines
 
 Use of tools: Claude Code: total coins check, imports, fix of the verify arguments, three attacks; 29 of 75 code lines (39%), marked `llm`. Requests are in PROMPTS.md.
 
@@ -121,9 +121,9 @@ Explanation (3-6 sentences):
 
 ## Task 7. Console client and explorer
 
-Code snippet (file, lines):
+Code snippet (file, lines): main2.py, 74-80
 
-Written by:
+Written by: both; Claude Code wrote only the marked lines
 
 Use of tools: Claude Code: all screens, chain file reading and writing, imports, fixes of three calls; 125 of 232 code lines (54%), marked `assistant`. Requests are in PROMPTS.md.
 
@@ -134,4 +134,4 @@ Explanation (3-6 sentences):
 
 ## Statement of contribution (last page, the same text)
 
-(write here)
+Claude Code маған қалдырған бөліктердің бәрін өзім жаздым: `artificial`, `generated`, `bot`, `llm`, `assistant`, `[AI]` белгілері жоқ код жолдарын және барлық түсіндірмелерді. Белгісі бар жолдарды, тесттерді және README мен PROMPTS.md-дегі Assignment 2 бөлімдерін Claude Code жазды. Ол сондай-ақ алгоритмдерді түсіндірді, кодымды тексерді, қателерін түзетті, commit-терді жасады, түсіндірмелерімді ағылшыншаға аударды және есепті жинады.
