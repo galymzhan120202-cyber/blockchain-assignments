@@ -85,3 +85,6 @@ Asked how to check the faucet and reward rules. Received an explanation in words
 Task 7 - Console client and explorer
 Agreed to let Claude Code write the display part. It wrote blockchain/view_generated.py (screens for blocks, transactions and accounts, reading and writing the chain file), 85 lines marked assistant.
 Received the steps of the menu and the actions in words and sent my main2.py for checking. Claude Code found wrong module names in the imports and wrong arguments in the calls of transfer, stake and unstake, and fixed them: 12 lines in main2.py marked assistant. It ran the demonstration steps to test the program.
+
+Task 5 - 100-block experiment
+Asked how to write experiment.py. I wrote 6 lines (three accounts, wallet, chain, first block) from models that Claude Code pointed to in main2.py. Then asked Claude Code to write the rest: 23 lines marked bot (imports, stakes, the loop over 100 blocks, printing the result).
