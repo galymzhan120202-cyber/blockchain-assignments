@@ -3,3 +3,5 @@ __pycache__/
 .vscode/
 chain.json
 test_chain.json
+wallet*.json
+chain2.json
