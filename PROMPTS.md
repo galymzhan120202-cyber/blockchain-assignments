@@ -69,3 +69,4 @@ Sent my wallet.py for checking. create_account and balance were correct, but my 
 
 Task 4 - Transactions and UTXO
 Received a step-by-step description in words of transaction_id, new_transaction, faucet, sign_transaction and transfer. Sent my code and asked Claude Code to check it, save it to the file and connect it with the other modules. It added 1 import line marked generated, tested the code and made the commits.
+Received the list and order of the checks for utxo.py in words and sent my apply_transaction and check_transaction for checking. The eight rules worked; Claude Code found that two waiting unstakes could remove all locked coins and that the type was not compared with the locked outputs. Asked it to fix this: 10 lines in utxo.py marked generated.
