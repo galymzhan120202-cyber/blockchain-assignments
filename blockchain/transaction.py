@@ -64,3 +64,20 @@ def transfer(sender, private_key, receiver, amount, utxo, note):
 
     tx = new_transaction("transfer", inputs, outputs, note)
     return sign_transaction(tx, private_key)
+
+
+def unstake(sender, private_key, utxo):
+    inputs = []
+    total = 0
+    for key, output in utxo.items():
+        if output["address"] == sender and output["locked"]:
+            tx_id, index = key.rsplit(":", 1)
+            inputs.append({"tx_id": tx_id, "index": int(index)})
+            total += output["amount"]
+
+    if not inputs:
+        raise ValueError("no locked coins")
+
+    outputs = [{"address": sender, "amount": total, "locked": False}]
+    tx = new_transaction("unstake", inputs, outputs, "")
+    return sign_transaction(tx, private_key)
