@@ -63,7 +63,7 @@ Two clients pressing "Mine" at the same moment are not handled.
 Difficulty is fixed: the block hash must start with 00.
 If someone changes an old record and mines that block and all later blocks again, Verify cannot notice it, because there is no network and no longest-chain rule.
 
-Assignment 2 (branch assignment-2, in progress)
+Assignment 2 (branch assignment-2)
 
 Warning: learning project only. The keys are small and the code has not been audited. Never use it for real data or real money.
 Assignment 2 modules that include automatically written code: blockchain/wallet_files_generated.py (whole module, written by Claude Code), blockchain/wallet.py (3 lines, written by Claude Code), blockchain/transaction.py (1 line, written by Claude Code), blockchain/utxo.py (10 lines, written by Claude Code), blockchain/block_tools_generated.py (whole module, written by Claude Code), blockchain/pos_block.py (2 lines, written by Claude Code), blockchain/pos_chain.py (6 lines, written by Claude Code), blockchain/pos_verify.py (13 lines, written by Claude Code), blockchain/view_generated.py (whole module, written by Claude Code), main2.py (16 lines, written by Claude Code), experiment.py (23 lines, written by Claude Code), attacks.py (16 lines, written by Claude Code), tests/test_assignment2_generated.py (whole module, written by Claude Code).

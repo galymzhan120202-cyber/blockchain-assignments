@@ -95,3 +95,6 @@ Asked Claude Code to correct my attempt at the changed amount attack; it rewrote
 
 Final parts
 Asked Claude Code to do everything it is allowed to do. It wrote the waiting list and Merkle proof screens (marked assistant, 16 lines in main2.py in total), tests/test_assignment2_generated.py (44 lines marked [AI]) and the Assignment 2 section of the README. It also copied my own screenshots into report/screenshots and named them.
+
+Report
+Asked Claude Code to write the explanations; it refused and asked me questions about every task instead. I answered them in Kazakh, and the answers were saved unchanged in report/draft-2.md. I chose the code snippets from the options that Claude Code listed. It wrote the text of the statement of contribution from my answer and the Git history, and I confirmed it. It also filled the tables, translated the explanations into English and made the PDF.
