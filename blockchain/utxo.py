@@ -1,3 +1,8 @@
+# Lines marked "generated" were written by Claude Code.
+from blockchain.transaction import transaction_id  # generated
+from signature.signature import verify  # generated
+
+
 def apply_transaction(tx, utxo):
     for tx_input in tx["inputs"]:
         del utxo[f"{tx_input['tx_id']}:{tx_input['index']}"]
@@ -12,6 +17,12 @@ def check_transaction(tx, utxo, waiting):
     for output in tx["outputs"]:
         if type(output["amount"]) is not int or output["amount"] <= 0:
             return "amount must be a positive integer"
+
+    gen_locked = [output["locked"] for output in tx["outputs"]]  # generated
+    if tx["type"] == "stake" and not any(gen_locked):  # generated
+        return "stake must have a locked output"  # generated
+    if tx["type"] != "stake" and any(gen_locked):  # generated
+        return "only a stake can lock coins"  # generated
 
     if transaction_id(tx) != tx["id"]:
         return "wrong transaction id"
@@ -51,6 +62,8 @@ def check_transaction(tx, utxo, waiting):
 
         if tx["type"] in ("transfer", "stake") and spent["locked"]:
             return "input is locked"
+        if tx["type"] == "unstake" and not spent["locked"]:  # generated
+            return "unstake input is not locked"  # generated
 
         input_sum += spent["amount"]
 
@@ -61,7 +74,7 @@ def check_transaction(tx, utxo, waiting):
     if tx["type"] == "unstake":
         locked = 0
         for key, output in utxo.items():
-            if output["locked"] and key not in used:
+            if output["locked"] and key not in used and key not in waiting_keys:  # generated
                 locked += output["amount"]
         for output in tx["outputs"]:
             if output["locked"]:
