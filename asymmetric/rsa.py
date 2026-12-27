@@ -1,3 +1,34 @@
+import random
+
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n == 2 or n == 3:
+        return True
+    if n % 2 == 0:
+        return False
+
+    d = n - 1
+    s = 0
+    while d % 2 == 0:
+        d = d // 2
+        s = s + 1
+
+    for _ in range(40):
+        a = random.randint(2, n - 2)
+        x = power_mod(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
 def power_mod(base, exp, mod):
     result = 1
     while exp > 0:
