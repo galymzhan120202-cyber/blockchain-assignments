@@ -88,3 +88,6 @@ Received the steps of the menu and the actions in words and sent my main2.py for
 
 Task 5 - 100-block experiment
 Asked how to write experiment.py. I wrote 6 lines (three accounts, wallet, chain, first block) from models that Claude Code pointed to in main2.py. Then asked Claude Code to write the rest: 23 lines marked bot (imports, stakes, the loop over 100 blocks, printing the result).
+
+Task 6 - Four attacks
+Agreed to let Claude Code write a part of attacks.py. It wrote the imports, the double spend and the wrong validator attack: 14 lines marked llm.
