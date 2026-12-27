@@ -80,3 +80,4 @@ Received the steps of build_utxo and add_block in words; I wrote both. Claude Co
 
 Task 6 - Full verification
 Received the list and order of the checks in words; I wrote check_chain. Claude Code found that I had passed the arguments of verify in the wrong order. It fixed this line, added the missing imports and wrote check_total_llm: 13 lines in pos_verify.py marked llm. It also tested the four attacks.
+Asked how to check the faucet and reward rules. Received an explanation in words of where the checks go; I wrote them and Claude Code put them into the file and tested them.
