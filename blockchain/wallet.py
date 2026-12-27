@@ -1,8 +1,10 @@
+# Lines marked "artificial" were written by Claude Code.
 from asymmetric.rsa import generate_keys
+from blockchain.wallet_files_generated import load_wallet_artificial, save_wallet_artificial  # artificial
 
 
 def create_account(name, path):
-    wallet = load_wallet(path)
+    wallet = load_wallet_artificial(path)  # artificial
     if name in wallet:
         raise ValueError(f"Account '{name}' already exists")
     public_key, private_key = generate_keys()
@@ -10,7 +12,7 @@ def create_account(name, path):
     d, n = private_key
     address = format(n, "x")
     wallet[name] = {"address": address, "private_key": [d, n]}
-    save_wallet(wallet, path)
+    save_wallet_artificial(path, wallet)  # artificial
     return address
 
 

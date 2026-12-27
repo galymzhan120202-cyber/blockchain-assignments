@@ -13,7 +13,3 @@ def load_wallet_artificial(path_artificial):  # artificial
 def save_wallet_artificial(path_artificial, accounts_artificial):  # artificial
     with open(path_artificial, "w", encoding="utf-8") as file_artificial:  # artificial
         json.dump(accounts_artificial, file_artificial, indent=2, ensure_ascii=False)  # artificial
-
-
-def short_address_artificial(address_artificial):  # artificial
-    return address_artificial[:4] + "…" + address_artificial[-4:]  # artificial
