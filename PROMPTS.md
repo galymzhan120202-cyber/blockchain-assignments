@@ -70,3 +70,8 @@ Sent my wallet.py for checking. create_account and balance were correct, but my 
 Task 4 - Transactions and UTXO
 Received a step-by-step description in words of transaction_id, new_transaction, faucet, sign_transaction and transfer. Sent my code and asked Claude Code to check it, save it to the file and connect it with the other modules. It added 1 import line marked generated, tested the code and made the commits.
 Received the list and order of the checks for utxo.py in words and sent my apply_transaction and check_transaction for checking. The eight rules worked; Claude Code found that two waiting unstakes could remove all locked coins and that the type was not compared with the locked outputs. Asked it to fix this: 10 lines in utxo.py marked generated.
+Asked how to write stake and unstake. Received an explanation in words based on my transfer function; I wrote both and Claude Code tested them.
+
+Task 5 - Proof of Stake
+Received the steps of get_stakes and choose_validator in words; I wrote both and Claude Code tested them.
+Asked how to write the block functions and then asked Claude Code to write them. It wrote only a part: blockchain/block_tools_generated.py (block hash, block signature, genesis transaction), 12 lines marked bot.
