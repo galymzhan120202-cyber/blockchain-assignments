@@ -44,3 +44,18 @@ Asked how to run the demonstration with two clients and how to put two terminals
 Asked Claude to collect and rename my screenshots (taken from my own program).
 Claude drafted the README; I checked it.
 Asked Claude to remind me of my requests for this file (PROMPTS.md).
+
+Assignment 2
+
+Tool: Claude Code (terminal), 27 December 2026. This section was written by Claude Code from the conversation; the requests are shortened and translated from Kazakh.
+
+Start
+Uploaded the assignment PDF to Claude Code and asked how to do the assignment. Received a summary of the rules and tasks and a work plan. (Note: section 1.5 says the document must not be given to a machine.)
+Asked to open the branch assignment-2. Claude Code created and pushed it.
+Asked to check .gitignore after I added the wallet and new chain files. It was correct.
+
+Task 1 - RSA
+Received explanations in words, with small number examples, of modular exponentiation, the Euclidean algorithm, the modular inverse, Miller-Rabin, key generation, and encrypt/decrypt. No code was received.
+Asked to check each function after writing it. All gave correct results. For is_prime Claude Code advised using random instead of secrets.
+Asked to tidy rsa.py. Claude Code deleted an unused import and adjusted blank lines; it wrote no code lines.
+Asked for help with Git errors (wrong folder in the terminal), then asked Claude Code to make the commits. It ran the three Task 1 commits, so it is shown as their committer.
