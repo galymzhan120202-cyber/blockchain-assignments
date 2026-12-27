@@ -91,3 +91,4 @@ Asked how to write experiment.py. I wrote 6 lines (three accounts, wallet, chain
 
 Task 6 - Four attacks
 Agreed to let Claude Code write a part of attacks.py. It wrote the imports, the double spend and the wrong validator attack: 14 lines marked llm.
+Asked Claude Code to correct my attempt at the changed amount attack; it rewrote these 3 lines (marked llm, 20 lines in the file in total). I sent the forged signature attack, 4 lines; Claude Code put it into the file.
