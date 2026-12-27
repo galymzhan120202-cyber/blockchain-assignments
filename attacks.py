@@ -18,6 +18,10 @@ add_block(data_llm, load_wallet_artificial("wallet.json"))  # llm
 print("2. Double spend:", check_chain(data_llm["blocks"]))  # llm
 
 # 3. Forged signature
+forged = va_load_chain("chain2.json")["blocks"]
+transfer_tx = next(tx for block in forged for tx in block["transactions"] if tx["type"] == "transfer")
+transfer_tx["inputs"][0]["signature"] += 1
+print("3. Forged signature:", check_chain(forged))
 
 # 4. Wrong validator: the last block names another account
 blocks_llm = va_load_chain("chain2.json")["blocks"]  # llm
