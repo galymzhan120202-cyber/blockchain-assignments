@@ -1,7 +1,9 @@
+# The line marked "generated" was written by Claude Code.
 import json
 import time
 
 from myhash.sha256 import sha256
+from signature.signature import sign  # generated
 
 
 def transaction_id(tx):
