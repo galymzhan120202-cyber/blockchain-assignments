@@ -1,4 +1,8 @@
+# Lines marked "bot" were written by Claude Code.
 from datetime import datetime
+
+from blockchain.block_tools_generated import block_hash_bot, genesis_transaction_bot  # bot
+from blockchain.merkle import merkle_root  # bot
 
 
 def create_block(index, prev_hash, transactions, validator):
