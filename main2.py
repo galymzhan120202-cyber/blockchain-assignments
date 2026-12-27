@@ -1,15 +1,13 @@
-from accounts import create_account, load_wallet_artificial
-from pos_block import add_block, build_utxo, create_genesis
-from pos_verify import check_chain
-from utxo import check_transaction, faucet, stake, transfer, unstake
-from viewer import (
-    va_load_chain,
-    va_save_chain,
-    va_show_account,
-    va_show_accounts,
-    va_show_block,
-    va_show_transaction,
-)
+# Lines marked "assistant" were written by Claude Code.
+from blockchain.pos_block import create_genesis  # assistant
+from blockchain.pos_chain import add_block, build_utxo  # assistant
+from blockchain.pos_verify import check_chain  # assistant
+from blockchain.transaction import faucet, stake, transfer, unstake  # assistant
+from blockchain.utxo import check_transaction  # assistant
+from blockchain.view_generated import va_load_chain, va_save_chain, va_show_account  # assistant
+from blockchain.view_generated import va_show_accounts, va_show_block, va_show_transaction  # assistant
+from blockchain.wallet import create_account  # assistant
+from blockchain.wallet_files_generated import load_wallet_artificial  # assistant
 
 CHAIN = "chain2.json"
 WALLET = "wallet.json"
@@ -76,7 +74,7 @@ def send_coins(data, wallet):
     recipient = ask_account("To: ", wallet)
     amount = ask_amount()
     utxo = build_utxo(data["blocks"])
-    tx = transfer(sender, recipient["address"], amount, utxo, NOTE)
+    tx = transfer(sender["address"], sender["private_key"], recipient["address"], amount, utxo, NOTE)  # assistant
     add_waiting(tx, data, utxo)
 
 
@@ -84,14 +82,13 @@ def stake_coins(data, wallet):
     account = ask_account("Account: ", wallet)
     amount = ask_amount()
     utxo = build_utxo(data["blocks"])
-    add_waiting(stake(account, amount, utxo, NOTE), data, utxo)
+    add_waiting(stake(account["address"], account["private_key"], amount, utxo), data, utxo)  # assistant
 
 
 def unstake_coins(data, wallet):
     account = ask_account("Account: ", wallet)
-    amount = ask_amount()
     utxo = build_utxo(data["blocks"])
-    add_waiting(unstake(account, amount, utxo, NOTE), data, utxo)
+    add_waiting(unstake(account["address"], account["private_key"], utxo), data, utxo)  # assistant
 
 
 def make_block(data, wallet):
