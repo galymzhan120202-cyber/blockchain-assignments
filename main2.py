@@ -6,6 +6,7 @@ from blockchain.transaction import faucet, stake, transfer, unstake  # assistant
 from blockchain.utxo import check_transaction  # assistant
 from blockchain.view_generated import va_load_chain, va_save_chain, va_show_account  # assistant
 from blockchain.view_generated import va_show_accounts, va_show_block, va_show_transaction  # assistant
+from blockchain.view_generated import va_show_proof, va_show_waiting  # assistant
 from blockchain.wallet import create_account  # assistant
 from blockchain.wallet_files_generated import load_wallet_artificial  # assistant
 
@@ -26,6 +27,7 @@ MENU = """
 10. Find transaction
 0. Exit
 """
+MENU = MENU.replace("0. Exit", "11. Show waiting transactions\n12. Check a Merkle proof\n0. Exit")  # assistant
 
 
 def start():
@@ -129,6 +131,8 @@ ACTIONS = {
     "8": show_account,
     "9": show_block,
     "10": find_transaction,
+    "11": va_show_waiting,  # assistant
+    "12": va_show_proof,  # assistant
 }
 
 

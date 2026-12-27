@@ -2,6 +2,7 @@
 import json  # assistant
 import os  # assistant
 
+from blockchain.merkle import merkle_proof, verify_proof_synthetic  # assistant
 from blockchain.pos_chain import build_utxo  # assistant
 from blockchain.wallet import balance  # assistant
 
@@ -102,4 +103,31 @@ def va_show_account(va_address, va_data, va_wallet):  # assistant
             elif va_tx["type"] == "transfer":  # assistant
                 va_other = "from " + va_name(va_spent[0]["address"], va_wallet)  # assistant
             print(f"{va_number!s:7}{va_tx['type']:10}{va_other:28}{va_free:>+8}{va_lock:>+8}")  # assistant
+    va_end()  # assistant
+
+
+def va_show_waiting(va_data, va_wallet):  # assistant
+    print(f"Waiting transactions: {len(va_data['waiting'])}")  # assistant
+    for va_tx in va_data["waiting"]:  # assistant
+        print(f"  {va_tx['type']:9} {va_tx['id']}")  # assistant
+        for va_out in va_tx["outputs"]:  # assistant
+            print(f"      {va_out['amount']} -> {va_name(va_out['address'], va_wallet)}{' locked' if va_out['locked'] else ''}")  # assistant
+    va_end()  # assistant
+
+
+def va_show_proof(va_data, va_wallet):  # assistant
+    va_id = input("Transaction id: ").strip()  # assistant
+    for va_block in va_data["blocks"]:  # assistant
+        va_ids = [va_tx["id"] for va_tx in va_block["transactions"]]  # assistant
+        if va_id in va_ids:  # assistant
+            va_proof = merkle_proof(va_ids, va_ids.index(va_id))  # assistant
+            print(f"Block:       {va_block['index']}")  # assistant
+            print(f"Merkle root: {va_block['merkle_root']}")  # assistant
+            for va_sibling, va_side in va_proof:  # assistant
+                print(f"  neighbour on the {va_side}: {va_sibling}")  # assistant
+            va_ok = verify_proof_synthetic(va_id, va_proof, va_block["merkle_root"])  # assistant
+            print("The transaction belongs to the block" if va_ok else "Proof failed")  # assistant
+            break  # assistant
+    else:  # assistant
+        print("The transaction is not in a block")  # assistant
     va_end()  # assistant
