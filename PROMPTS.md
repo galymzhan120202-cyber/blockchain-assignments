@@ -64,4 +64,5 @@ Task 2 - Digital signature
 Received an explanation in words of sign and verify with a small number example. No code was received. I wrote both functions; Claude Code tested them, moved the file to the right folder and made the commit.
 
 Task 3 - Accounts and wallets
-Agreed to let Claude Code write a part of this task. It wrote blockchain/wallet_files_generated.py (reading and writing the wallet file, short address), 12 code lines marked artificial.
+Agreed to let Claude Code write a part of this task. It wrote blockchain/wallet_files_generated.py (reading and writing the wallet file) and later removed its short address function from it.
+Sent my wallet.py for checking. create_account and balance were correct, but my load_wallet and save_wallet repeated the helpers of Claude Code, so they were left out. Asked Claude Code to connect its helpers instead: 3 lines in wallet.py marked artificial.
