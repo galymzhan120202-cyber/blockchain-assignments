@@ -66,6 +66,31 @@ def transfer(sender, private_key, receiver, amount, utxo, note):
     return sign_transaction(tx, private_key)
 
 
+def stake(sender, private_key, amount, utxo):
+    if amount <= 0:
+        raise ValueError("amount must be positive")
+
+    inputs = []
+    total = 0
+    for key, output in utxo.items():
+        if total >= amount:
+            break
+        if output["address"] == sender and not output["locked"]:
+            tx_id, index = key.rsplit(":", 1)
+            inputs.append({"tx_id": tx_id, "index": int(index)})
+            total += output["amount"]
+
+    if total < amount:
+        raise ValueError("not enough coins")
+
+    outputs = [{"address": sender, "amount": amount, "locked": True}]
+    if total > amount:
+        outputs.append({"address": sender, "amount": total - amount, "locked": False})
+
+    tx = new_transaction("stake", inputs, outputs, "")
+    return sign_transaction(tx, private_key)
+
+
 def unstake(sender, private_key, utxo):
     inputs = []
     total = 0
