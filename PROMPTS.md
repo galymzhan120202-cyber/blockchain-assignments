@@ -92,3 +92,6 @@ Asked how to write experiment.py. I wrote 6 lines (three accounts, wallet, chain
 Task 6 - Four attacks
 Agreed to let Claude Code write a part of attacks.py. It wrote the imports, the double spend and the wrong validator attack: 14 lines marked llm.
 Asked Claude Code to correct my attempt at the changed amount attack; it rewrote these 3 lines (marked llm, 16 lines in the file in total). I sent the forged signature attack, 4 lines; Claude Code put it into the file.
+
+Final parts
+Asked Claude Code to do everything it is allowed to do. It wrote the waiting list and Merkle proof screens (marked assistant, 16 lines in main2.py in total), tests/test_assignment2_generated.py (44 lines marked [AI]) and the Assignment 2 section of the README. It also copied my own screenshots into report/screenshots and named them.

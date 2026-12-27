@@ -66,8 +66,39 @@ If someone changes an old record and mines that block and all later blocks again
 Assignment 2 (branch assignment-2, in progress)
 
 Warning: learning project only. The keys are small and the code has not been audited. Never use it for real data or real money.
-Assignment 2 modules that include automatically written code: blockchain/wallet_files_generated.py (whole module, written by Claude Code), blockchain/wallet.py (3 lines, written by Claude Code), blockchain/transaction.py (1 line, written by Claude Code), blockchain/utxo.py (10 lines, written by Claude Code), blockchain/block_tools_generated.py (whole module, written by Claude Code), blockchain/pos_block.py (2 lines, written by Claude Code), blockchain/pos_chain.py (6 lines, written by Claude Code), blockchain/pos_verify.py (13 lines, written by Claude Code), blockchain/view_generated.py (whole module, written by Claude Code), main2.py (12 lines, written by Claude Code), experiment.py (23 lines, written by Claude Code), attacks.py (16 lines, written by Claude Code).
+Assignment 2 modules that include automatically written code: blockchain/wallet_files_generated.py (whole module, written by Claude Code), blockchain/wallet.py (3 lines, written by Claude Code), blockchain/transaction.py (1 line, written by Claude Code), blockchain/utxo.py (10 lines, written by Claude Code), blockchain/block_tools_generated.py (whole module, written by Claude Code), blockchain/pos_block.py (2 lines, written by Claude Code), blockchain/pos_chain.py (6 lines, written by Claude Code), blockchain/pos_verify.py (13 lines, written by Claude Code), blockchain/view_generated.py (whole module, written by Claude Code), main2.py (16 lines, written by Claude Code), experiment.py (23 lines, written by Claude Code), attacks.py (16 lines, written by Claude Code), tests/test_assignment2_generated.py (whole module, written by Claude Code).
 
 How to run Assignment 2: python main2.py (chain file chain2.json, wallet file wallet.json; to start a new chain, delete both files).
 How to run the 100-block experiment: python experiment.py
 How to run the attacks: python attacks.py (needs a chain2.json with at least one transfer)
+
+Assignment 2: algorithm and structure (this section was written by Claude Code)
+
+Asymmetric algorithm: RSA with a 512-bit modulus (two 256-bit primes, Miller-Rabin check with 40 rounds) and e = 65537. The hash and the Merkle tree are imported from Assignment 1. The SHA-256 hash is always smaller than n, so the signature does not need h mod n. The account address is n in hexadecimal; e is the same for every account, so the address is the full public key.
+
+asymmetric/rsa.py                    Task 1: RSA
+signature/signature.py               Task 2: sign and verify
+blockchain/wallet.py                 Task 3: accounts and balance
+blockchain/wallet_files_generated.py Task 3: wallet file
+blockchain/transaction.py            Task 4: transactions
+blockchain/utxo.py                   Task 4: UTXO set and rejection rules
+blockchain/stake.py                  Task 5: stakes and choice of the validator
+blockchain/pos_block.py              Task 5: blocks and genesis
+blockchain/block_tools_generated.py  Task 5: block hash, block signature
+blockchain/pos_chain.py              Task 5: adding a block
+experiment.py                        Task 5: 100-block experiment
+blockchain/pos_verify.py             Task 6: full verification
+attacks.py                           Task 6: four attacks
+blockchain/view_generated.py         Task 7: screens and chain file
+main2.py                             Task 7: console client
+
+Tests: python -m unittest discover tests
+
+Known limits of Assignment 2
+RSA is used without padding, and the keys come from the random module, which can be predicted. The keys are only for learning.
+Private keys are stored in wallet.json without a password.
+There is no network: the clients share one file, and two clients that write at the same moment are not handled.
+The next validator can be calculated in advance by everyone, and there is no penalty for a dishonest validator.
+If the chosen validator's key is not in the wallet, no block can be created until that validator does it.
+Block time is not checked by Verify.
+If only one of chain2.json and wallet.json is deleted, the program does not start or cannot create blocks; delete both.
