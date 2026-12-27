@@ -1,8 +1,16 @@
+# Lines marked "bot" were written by Claude Code.
+from blockchain.block_tools_generated import sign_block_bot  # bot
+from blockchain.pos_block import create_block  # bot
+from blockchain.stake import choose_validator  # bot
+from blockchain.transaction import new_transaction  # bot
+from blockchain.utxo import apply_transaction  # bot
+
+
 def build_utxo(blocks):
     utxo = {}
     for block in blocks:
         for tx in block["transactions"]:
-            apply_transaction(utxo, tx)
+            apply_transaction(tx, utxo)  # bot
     return utxo
 
 
